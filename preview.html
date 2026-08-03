@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>estejpg email preview</title>
+    <style>
+      :root {
+        color: #111;
+        background: #ececec;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 40px 20px 80px;
+      }
+
+      header,
+      .template-picker,
+      .template-meta,
+      main {
+        width: min(100%, 1180px);
+        margin: 0 auto;
+      }
+
+      header {
+        margin-bottom: 30px;
+      }
+
+      h1,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: 18px;
+        letter-spacing: -0.02em;
+      }
+
+      p,
+      span {
+        color: #666;
+        font-size: 12px;
+        line-height: 18px;
+      }
+
+      .template-picker {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-bottom: 20px;
+      }
+
+      .template-picker button {
+        min-height: 34px;
+        padding: 0 13px;
+        border: 1px solid #d9d9d9;
+        border-radius: 999px;
+        background: #fff;
+        color: #666;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .template-picker button[aria-pressed="true"] {
+        border-color: #111;
+        background: #111;
+        color: #fff;
+      }
+
+      .template-meta {
+        padding-bottom: 28px;
+      }
+
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(320px, 390px);
+        align-items: start;
+        gap: 30px;
+      }
+
+      section + section {
+        margin-top: 0;
+      }
+
+      .label {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .frame {
+        overflow: hidden;
+        border: 1px solid #d9d9d9;
+        border-radius: 16px;
+        background: #f4f4f4;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+      }
+
+      iframe {
+        display: block;
+        width: 100%;
+        min-height: 900px;
+        border: 0;
+      }
+
+      .mobile {
+        width: 390px;
+        max-width: 100%;
+      }
+
+      @media (max-width: 900px) {
+        main {
+          display: block;
+          width: min(100%, 760px);
+        }
+
+        section + section {
+          margin-top: 36px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>estejpg email suite</h1>
+      <p>Ten Gmail-safe templates: five designed and five text-first variations.</p>
+    </header>
+
+    <nav class="template-picker" aria-label="Choose an email template"></nav>
+    <p class="template-meta" aria-live="polite"></p>
+
+    <main>
+      <section>
+        <span class="label">Desktop · 600 px email</span>
+        <div class="frame">
+          <iframe
+            data-preview="desktop"
+            src="./branded-outreach.html"
+            title="General outreach desktop preview"
+          ></iframe>
+        </div>
+      </section>
+
+      <section>
+        <span class="label">Mobile · 390 px viewport</span>
+        <div class="frame mobile">
+          <iframe
+            data-preview="mobile"
+            src="./branded-outreach.html"
+            title="General outreach mobile preview"
+          ></iframe>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const templates = [
+        {
+          label: "General · designed",
+          file: "branded-outreach.html",
+          subject: "Quick photo idea for [Business Name]",
+        },
+        {
+          label: "Restaurant & cafe · designed",
+          file: "restaurant-cafe.html",
+          subject: "Fresh photo idea for [Business Name]",
+        },
+        {
+          label: "Salon, gym & retail · designed",
+          file: "salon-gym-retail.html",
+          subject: "Fresh content idea for [Business Name]",
+        },
+        {
+          label: "Real estate & property · designed",
+          file: "real-estate-property.html",
+          subject: "Updated property photos for [Business Name]",
+        },
+        {
+          label: "Event & venue · designed",
+          file: "event-venue.html",
+          subject: "Photography for [Business Name]’s upcoming events",
+        },
+        {
+          label: "General · text-first",
+          file: "branded-outreach-simple.html",
+          subject: "Quick photo idea for [Business Name]",
+        },
+        {
+          label: "Restaurant & cafe · text-first",
+          file: "restaurant-cafe-simple.html",
+          subject: "Fresh photo idea for [Business Name]",
+        },
+        {
+          label: "Salon, gym & retail · text-first",
+          file: "salon-gym-retail-simple.html",
+          subject: "Fresh content idea for [Business Name]",
+        },
+        {
+          label: "Real estate & property · text-first",
+          file: "real-estate-property-simple.html",
+          subject: "Updated property photos for [Business Name]",
+        },
+        {
+          label: "Event & venue · text-first",
+          file: "event-venue-simple.html",
+          subject: "Photography for [Business Name]’s upcoming events",
+        },
+      ];
+      const picker = document.querySelector(".template-picker");
+      const templateMeta = document.querySelector(".template-meta");
+
+      const selectTemplate = (selectedIndex) => {
+        const selected = templates[selectedIndex];
+
+        for (const [index, button] of [...picker.children].entries()) {
+          button.setAttribute("aria-pressed", index === selectedIndex ? "true" : "false");
+        }
+
+        for (const frame of document.querySelectorAll("iframe")) {
+          frame.src = `./${selected.file}`;
+          frame.title = `${selected.label} ${frame.dataset.preview} preview`;
+        }
+
+        templateMeta.textContent = `Subject: ${selected.subject}`;
+      };
+
+      for (const [index, template] of templates.entries()) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = template.label;
+        button.setAttribute("aria-pressed", index === 0 ? "true" : "false");
+        button.addEventListener("click", () => selectTemplate(index));
+        picker.append(button);
+      }
+
+      templateMeta.textContent = `Subject: ${templates[0].subject}`;
+
+      const frameObservers = new WeakMap();
+
+      for (const frame of document.querySelectorAll("iframe")) {
+        frame.addEventListener("load", () => {
+          frameObservers.get(frame)?.disconnect();
+          const root = frame.contentDocument?.documentElement;
+          if (!root) return;
+
+          const resize = () => {
+            frame.style.height = `${root.scrollHeight}px`;
+          };
+
+          resize();
+          const observer = new ResizeObserver(resize);
+          observer.observe(root);
+          frameObservers.set(frame, observer);
+        });
+      }
+    </script>
+  </body>
+</html>
